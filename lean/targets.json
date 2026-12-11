@@ -24,6 +24,30 @@
           "value": "该命题把三维环面三角剖分的最优顶点下界推广到具有同一有理上同调环的所有单纯复形，维数与同胚类型均不限。"
         }
       },
+      "review": {
+        "boundary_cases": "The degree-zero basis uses the unit and forces the zero-vertex case to fail the ring hypothesis. Above degree three the empty basis forces vanishing. Infinite vertex sets already meet the desired bound.",
+        "correspondence": {
+          "conclusion": "Every complex satisfying the stated ring hypothesis has at least fifteen vertices, in the direction from the ring condition to the cardinality bound.",
+          "correspondence": "Relabel finite complexes by their actual vertex count and identify ordered simplicial cohomology with the rational cohomology of the realization. The basis property is equivalent to the full graded ring isomorphism by graded commutativity and the cohomology ring of a product of three circles.",
+          "definitions": "Increasing lists enumerate the simplices of a finite face-closed set. Alternating face sums give the ordinary rational cochain differential, and consecutive edge evaluation gives the ordered cup monomials.",
+          "hypotheses": "A finite abstract simplicial complex has the graded unital rational cohomology ring of the three-torus precisely when three degree-one classes have the ordered exterior monomial basis in every degree.",
+          "reviewer": "site-review-OWzfwNt5v3ofDkF315KbliVKp9_ta95291qRNRCl6DQ",
+          "scope": "The claim covers the three-dimensional specialization of the torus rank with arbitrary simplex dimension. Higher torus ranks and fixed face-vector uniqueness have separate source coordinates.",
+          "source_statement": "Section Four proposes the torus cohomology-ring bound. Its three-dimensional instance has lower bound fifteen under the rational coefficient convention from Section Two."
+        },
+        "dependencies": "The source convention is rational cohomology. Mathematical correspondence uses simplicial and singular cup product comparison, graded commutativity, and the cohomology of a product of circles.",
+        "domains": "The complex is finite and arbitrary up to relabelling. Its simplices have unrestricted dimension and there is no restriction on the homeomorphism type of the realization.",
+        "evidence": {
+          "audit_sha256": "0e5a966111aeb8fdfae166a10d88a141ecc436a164660aca9d1f72e8d67f87c3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "863e7d72b22dde955311287176edc1bf131fcdc14b39d8976fd70f72a01729b1"
+        },
+        "nonvacuity": "The fifteen-vertex torus triangulation by Kühnel and Lassmann is a genuine instance that satisfies the ring hypothesis and attains the lower bound.",
+        "preparer": "site-publication-e9f507b66bc5a597b12afe0380ffac21e07b5c01",
+        "reviewer": "site-review-OWzfwNt5v3ofDkF315KbliVKp9_ta95291qRNRCl6DQ",
+        "source_sha256": "e24ecef43516b9a52d7a42fdecc7de02cbccf0f9b2022a75a1c9061d9d3a9151",
+        "target_digest": "0b4b974cd1394b36f6f6977d4e9fd24f3145cba2c80e0d29ea54b5787c554ea1"
+      },
       "source": {
         "authors": [
           "Seunghun Lee",
@@ -36,7 +60,7 @@
         "revision": "e9f507b66bc5a597b12afe0380ffac21e07b5c01",
         "sha256": "e24ecef43516b9a52d7a42fdecc7de02cbccf0f9b2022a75a1c9061d9d3a9151"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0b4b974cd1394b36f6f6977d4e9fd24f3145cba2c80e0d29ea54b5787c554ea1"
     }
   }
