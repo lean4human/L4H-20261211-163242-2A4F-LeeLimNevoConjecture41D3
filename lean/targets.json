@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-163242-2A4F-LeeLimNevoConjecture41D3",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(K\\) be a finite abstract simplicial complex, with geometric realization \\(|K|\\) and vertex set \\(V(K)\\). Suppose its full graded unital rational cohomology ring is isomorphic to that of the three-torus \\(T^3=(S^1)^3\\):\n\\[\nH^*(|K|;\\mathbb{Q})\\cong H^*(T^3;\\mathbb{Q})\n\\cong \\bigwedge_{\\mathbb{Q}}(\\mathbb{Q}^3),\n\\]\nwhere the exterior generators have degree one. Prove that \\(|V(K)|\\ge 15\\).",
+          "title": "The fifteen-vertex bound for complexes with the cohomology ring of the three-torus",
+          "value": "The ring condition extends the sharp triangulation bound to every complex with the three-torus rational cohomology ring. It places no restriction on the dimension or homeomorphism type."
+        },
+        "zh": {
+          "statement": "设 \\(K\\) 为有限抽象单纯复形，\\(|K|\\) 为其几何实现，\\(V(K)\\) 为其顶点集。假设其完整的分次含幺有理上同调环与三维环面 \\(T^3=(S^1)^3\\) 的上同调环同构：\n\\[\nH^*(|K|;\\mathbb{Q})\\cong H^*(T^3;\\mathbb{Q})\n\\cong \\bigwedge_{\\mathbb{Q}}(\\mathbb{Q}^3),\n\\]\n其中外代数的生成元均为一次。证明 \\(|V(K)|\\ge 15\\)。",
+          "title": "具有三维环面完整上同调环的单纯复形的十五顶点下界",
+          "value": "该命题把三维环面三角剖分的最优顶点下界推广到具有同一有理上同调环的所有单纯复形，维数与同胚类型均不限。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Seunghun Lee",
+          "Geunho Lim",
+          "Eran Nevo"
+        ],
+        "locator": "Section Four, Conjecture Four dot One, specialization to the three-torus. Section Two, opening paragraph, gives the coefficient convention.",
+        "path": "README.md",
+        "prior_credit": "Lee, Lim, and Nevo proposed the ring condition and proved the triangulation case. The fifteen-vertex example is due to Kühnel and Lassmann. Trureturing records a computer-assisted proof for the full rational ring and separate bounds for complexes carrying a nonzero rational triple product.",
+        "revision": "e9f507b66bc5a597b12afe0380ffac21e07b5c01",
+        "sha256": "e24ecef43516b9a52d7a42fdecc7de02cbccf0f9b2022a75a1c9061d9d3a9151"
+      },
+      "state": "preparing",
+      "target_digest": "0b4b974cd1394b36f6f6977d4e9fd24f3145cba2c80e0d29ea54b5787c554ea1"
+    }
+  }
 }
