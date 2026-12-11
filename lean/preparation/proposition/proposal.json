@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(K\\) be a finite abstract simplicial complex, with geometric realization \\(|K|\\) and vertex set \\(V(K)\\).",
+      "id": "complex",
+      "lean_fragment": "def LeeLimNevoThreeTorusIsComplex {n : ℕ} (K : Finset (Finset (Fin n))) : Prop :=\n  ∅ ∈ K ∧\n  (∀ v : Fin n, {v} ∈ K) ∧\n  (∀ s ∈ K, ∀ t : Finset (Fin n), t ⊆ s → t ∈ K)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose its full graded unital rational cohomology ring is isomorphic to that of the three-torus \\(T^3=(S^1)^3\\):\n\\[\nH^*(|K|;\\mathbb{Q})\\cong H^*(T^3;\\mathbb{Q})\n\\cong \\bigwedge_{\\mathbb{Q}}(\\mathbb{Q}^3),\n\\]\nwhere the exterior generators have degree one.",
+      "id": "rational-cochains",
+      "lean_fragment": "def LeeLimNevoThreeTorusIsSimplex {n : ℕ} (K : Finset (Finset (Fin n))) (k : ℕ)\n    (vertices : List (Fin n)) : Prop :=\n  vertices.length = k + 1 ∧\n  vertices.Pairwise (fun v w => v < w) ∧\n  vertices.toFinset ∈ K\n\nabbrev LeeLimNevoThreeTorusCochain (n : ℕ) := List (Fin n) → ℚ\n\n/-- The alternating face sum on an increasing list of vertices. -/\ndef leeLimNevoThreeTorusCoboundary {n : ℕ} (f : LeeLimNevoThreeTorusCochain n)\n    (vertices : List (Fin n)) : ℚ :=\n  (Finset.range vertices.length).sum (fun i =>\n    (-1 : ℚ) ^ i * f (vertices.eraseIdx i))\n\ndef LeeLimNevoThreeTorusIsCocycle {n : ℕ} (K : Finset (Finset (Fin n))) (k : ℕ)\n    (f : LeeLimNevoThreeTorusCochain n) : Prop :=\n  ∀ vertices, LeeLimNevoThreeTorusIsSimplex K (k + 1) vertices →\n    leeLimNevoThreeTorusCoboundary f vertices = 0\n\n/-- Equality modulo rational coboundaries in ordinary cohomology. -/\ndef LeeLimNevoThreeTorusCohomologous {n : ℕ} (K : Finset (Finset (Fin n))) (k : ℕ)\n    (f g : LeeLimNevoThreeTorusCochain n) : Prop :=\n  match k with\n  | 0 => ∀ vertices, LeeLimNevoThreeTorusIsSimplex K 0 vertices → f vertices = g vertices\n  | j + 1 => ∃ b : LeeLimNevoThreeTorusCochain n,\n      ∀ vertices, LeeLimNevoThreeTorusIsSimplex K (j + 1) vertices →\n        f vertices - g vertices = leeLimNevoThreeTorusCoboundary b vertices",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose its full graded unital rational cohomology ring is isomorphic to that of the three-torus \\(T^3=(S^1)^3\\):\n\\[\nH^*(|K|;\\mathbb{Q})\\cong H^*(T^3;\\mathbb{Q})\n\\cong \\bigwedge_{\\mathbb{Q}}(\\mathbb{Q}^3),\n\\]\nwhere the exterior generators have degree one.",
+      "id": "cup-ring",
+      "lean_fragment": "def leeLimNevoThreeTorusCupMonomial {n : ℕ} (g : Fin 3 → LeeLimNevoThreeTorusCochain n) :\n    List (Fin 3) → List (Fin n) → ℚ\n  | [], _ => 1\n  | i :: is, v :: w :: vs => g i [v, w] * leeLimNevoThreeTorusCupMonomial g is (w :: vs)\n  | _ :: _, _ => 0\n\nabbrev LeeLimNevoThreeTorusExteriorIndex (k : ℕ) := {s : Finset (Fin 3) // s.card = k}\n\ndef leeLimNevoThreeTorusMonomial {n k : ℕ} (g : Fin 3 → LeeLimNevoThreeTorusCochain n)\n    (s : LeeLimNevoThreeTorusExteriorIndex k) : LeeLimNevoThreeTorusCochain n :=\n  leeLimNevoThreeTorusCupMonomial g (([0, 1, 2] : List (Fin 3)).filter\n    (fun i => decide (i ∈ s.val)))\n\nnoncomputable def leeLimNevoThreeTorusLinearCombination {n : ℕ}\n    (g : Fin 3 → LeeLimNevoThreeTorusCochain n) (k : ℕ)\n    (a : LeeLimNevoThreeTorusExteriorIndex k → ℚ) : LeeLimNevoThreeTorusCochain n :=\n  fun vertices => Finset.univ.sum (fun s : LeeLimNevoThreeTorusExteriorIndex k =>\n    a s * leeLimNevoThreeTorusMonomial g s vertices)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use ordinary cohomology in every degree, with the cup product and unit. The ring condition gives the exterior monomial bases in degrees zero through three and vanishing in every higher degree. The dimension and homeomorphism type of",
+      "id": "all-degrees",
+      "lean_fragment": "def LeeLimNevoThreeTorusHasRing {n : ℕ} (K : Finset (Finset (Fin n))) : Prop :=\n  ∃ g : Fin 3 → LeeLimNevoThreeTorusCochain n,\n    (∀ i, LeeLimNevoThreeTorusIsCocycle K 1 (g i)) ∧\n    (∀ (k : ℕ) (s : LeeLimNevoThreeTorusExteriorIndex k),\n      LeeLimNevoThreeTorusIsCocycle K k (leeLimNevoThreeTorusMonomial g s)) ∧\n    (∀ (k : ℕ) (f : LeeLimNevoThreeTorusCochain n),\n      LeeLimNevoThreeTorusIsCocycle K k f →\n      ∃! a : LeeLimNevoThreeTorusExteriorIndex k → ℚ,\n        LeeLimNevoThreeTorusCohomologous K k f (leeLimNevoThreeTorusLinearCombination g k a))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that \\(|V(K)|\\ge 15\\).",
+      "id": "vertex-lower-bound",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (K : Finset (Finset (Fin n))),\n    LeeLimNevoThreeTorusIsComplex K →\n    LeeLimNevoThreeTorusHasRing K →\n    15 ≤ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e9f507b66bc5a597b12afe0380ffac21e07b5c01",
+  "reading": {
+    "en": {
+      "contribution": "The three-dimensional case asks whether every finite complex with the full graded unital rational cohomology ring of the three-torus has at least fifteen vertices.",
+      "credit": "Seunghun Lee, Geunho Lim, and Eran Nevo proposed the ring conjecture and proved the lower bound for triangulations. Kühnel and Lassmann constructed the fifteen-vertex triangulation. Trureturing contributors later recorded a computer-assisted argument for the full rational ring case.",
+      "motivation": "The sharp vertex bound for triangulations of the three-torus motivates a bound for all simplicial complexes with the same rational cohomology ring.",
+      "statement": "Let \\(K\\) be a finite abstract simplicial complex, with geometric realization \\(|K|\\) and vertex set \\(V(K)\\). Suppose its full graded unital rational cohomology ring is isomorphic to that of the three-torus \\(T^3=(S^1)^3\\):\n\\[\nH^*(|K|;\\mathbb{Q})\\cong H^*(T^3;\\mathbb{Q})\n\\cong \\bigwedge_{\\mathbb{Q}}(\\mathbb{Q}^3),\n\\]\nwhere the exterior generators have degree one. Prove that \\(|V(K)|\\ge 15\\).",
+      "title": "The fifteen-vertex bound for complexes with the cohomology ring of the three-torus"
+    },
+    "zh": {
+      "contribution": "本题固定猜想四点一的三维情形，询问具有三维环面完整分次含幺有理上同调环的任意有限单纯复形是否至少有十五个顶点。",
+      "credit": "Seunghun Lee、Geunho Lim 和 Eran Nevo 提出了上同调环猜想并证明了三角剖分的顶点下界。Kühnel 与 Lassmann 构造了十五顶点的三角剖分。Trureturing 贡献者随后记录了完整有理上同调环情形的计算机辅助论证。",
+      "motivation": "三维环面三角剖分的最优顶点下界启发了一个更一般的猜想，其对象是具有相同有理上同调环的所有单纯复形。",
+      "statement": "设 \\(K\\) 为有限抽象单纯复形，\\(|K|\\) 为其几何实现，\\(V(K)\\) 为其顶点集。假设其完整的分次含幺有理上同调环与三维环面 \\(T^3=(S^1)^3\\) 的上同调环同构：\n\\[\nH^*(|K|;\\mathbb{Q})\\cong H^*(T^3;\\mathbb{Q})\n\\cong \\bigwedge_{\\mathbb{Q}}(\\mathbb{Q}^3),\n\\]\n其中外代数的生成元均为一次。证明 \\(|V(K)|\\ge 15\\)。",
+      "title": "具有三维环面完整上同调环的单纯复形的十五顶点下界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-163242-2A4F-LeeLimNevoConjecture41D3",
+  "review_scope": {
+    "boundary_cases": "The degree-zero basis uses the unit and forces the zero-vertex case to fail the ring hypothesis. Above degree three the empty basis forces vanishing. Infinite vertex sets already meet the desired bound.",
+    "correspondence": {
+      "conclusion": "Every complex satisfying the stated ring hypothesis has at least fifteen vertices, in the direction from the ring condition to the cardinality bound.",
+      "correspondence": "Relabel finite complexes by their actual vertex count and identify ordered simplicial cohomology with the rational cohomology of the realization. The basis property is equivalent to the full graded ring isomorphism by graded commutativity and the cohomology ring of a product of three circles.",
+      "definitions": "Increasing lists enumerate the simplices of a finite face-closed set. Alternating face sums give the ordinary rational cochain differential, and consecutive edge evaluation gives the ordered cup monomials.",
+      "hypotheses": "A finite abstract simplicial complex has the graded unital rational cohomology ring of the three-torus precisely when three degree-one classes have the ordered exterior monomial basis in every degree.",
+      "reviewer": "site-review-OWzfwNt5v3ofDkF315KbliVKp9_ta95291qRNRCl6DQ",
+      "scope": "The claim covers the three-dimensional specialization of the torus rank with arbitrary simplex dimension. Higher torus ranks and fixed face-vector uniqueness have separate source coordinates.",
+      "source_statement": "Section Four proposes the torus cohomology-ring bound. Its three-dimensional instance has lower bound fifteen under the rational coefficient convention from Section Two."
+    },
+    "dependencies": "The source convention is rational cohomology. Mathematical correspondence uses simplicial and singular cup product comparison, graded commutativity, and the cohomology of a product of circles.",
+    "domains": "The complex is finite and arbitrary up to relabelling. Its simplices have unrestricted dimension and there is no restriction on the homeomorphism type of the realization.",
+    "nonvacuity": "The fifteen-vertex torus triangulation by Kühnel and Lassmann is a genuine instance that satisfies the ring hypothesis and attains the lower bound.",
+    "preparer": "site-publication-e9f507b66bc5a597b12afe0380ffac21e07b5c01",
+    "reviewer": "site-review-OWzfwNt5v3ofDkF315KbliVKp9_ta95291qRNRCl6DQ",
+    "source_sha256": "e24ecef43516b9a52d7a42fdecc7de02cbccf0f9b2022a75a1c9061d9d3a9151",
+    "target_digest": "0b4b974cd1394b36f6f6977d4e9fd24f3145cba2c80e0d29ea54b5787c554ea1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Seunghun Lee",
+      "Geunho Lim",
+      "Eran Nevo"
+    ],
+    "locator": "Section Four, Conjecture Four dot One, specialization to the three-torus. Section Two, opening paragraph, gives the coefficient convention.",
+    "path": "README.md",
+    "prior_credit": "Lee, Lim, and Nevo proposed the ring condition and proved the triangulation case. The fifteen-vertex example is due to Kühnel and Lassmann. Trureturing records a computer-assisted proof for the full rational ring and separate bounds for complexes carrying a nonzero rational triple product.",
+    "revision": "e9f507b66bc5a597b12afe0380ffac21e07b5c01",
+    "sha256": "e24ecef43516b9a52d7a42fdecc7de02cbccf0f9b2022a75a1c9061d9d3a9151"
+  },
+  "source_digest": "e24ecef43516b9a52d7a42fdecc7de02cbccf0f9b2022a75a1c9061d9d3a9151",
+  "sources": {
+    "README.md": {
+      "sha256": "e24ecef43516b9a52d7a42fdecc7de02cbccf0f9b2022a75a1c9061d9d3a9151"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A finite abstract simplicial complex whose vertex set is exactly `Fin n`. -/\ndef LeeLimNevoThreeTorusIsComplex {n : ℕ} (K : Finset (Finset (Fin n))) : Prop :=\n  ∅ ∈ K ∧\n  (∀ v : Fin n, {v} ∈ K) ∧\n  (∀ s ∈ K, ∀ t : Finset (Fin n), t ⊆ s → t ∈ K)\n\n/-- Increasing lists enumerate the oriented simplices used to evaluate cochains. -/\ndef LeeLimNevoThreeTorusIsSimplex {n : ℕ} (K : Finset (Finset (Fin n))) (k : ℕ)\n    (vertices : List (Fin n)) : Prop :=\n  vertices.length = k + 1 ∧\n  vertices.Pairwise (fun v w => v < w) ∧\n  vertices.toFinset ∈ K\n\nabbrev LeeLimNevoThreeTorusCochain (n : ℕ) := List (Fin n) → ℚ\n\n/-- The alternating face sum on an increasing list of vertices. -/\ndef leeLimNevoThreeTorusCoboundary {n : ℕ} (f : LeeLimNevoThreeTorusCochain n)\n    (vertices : List (Fin n)) : ℚ :=\n  (Finset.range vertices.length).sum (fun i =>\n    (-1 : ℚ) ^ i * f (vertices.eraseIdx i))\n\ndef LeeLimNevoThreeTorusIsCocycle {n : ℕ} (K : Finset (Finset (Fin n))) (k : ℕ)\n    (f : LeeLimNevoThreeTorusCochain n) : Prop :=\n  ∀ vertices, LeeLimNevoThreeTorusIsSimplex K (k + 1) vertices →\n    leeLimNevoThreeTorusCoboundary f vertices = 0\n\n/-- Equality modulo rational coboundaries in ordinary cohomology. -/\ndef LeeLimNevoThreeTorusCohomologous {n : ℕ} (K : Finset (Finset (Fin n))) (k : ℕ)\n    (f g : LeeLimNevoThreeTorusCochain n) : Prop :=\n  match k with\n  | 0 => ∀ vertices, LeeLimNevoThreeTorusIsSimplex K 0 vertices → f vertices = g vertices\n  | j + 1 => ∃ b : LeeLimNevoThreeTorusCochain n,\n      ∀ vertices, LeeLimNevoThreeTorusIsSimplex K (j + 1) vertices →\n        f vertices - g vertices = leeLimNevoThreeTorusCoboundary b vertices\n\n/-- Iterated Alexander–Whitney cup product of degree-one cochains.\n    The empty product represents the unit. -/\ndef leeLimNevoThreeTorusCupMonomial {n : ℕ} (g : Fin 3 → LeeLimNevoThreeTorusCochain n) :\n    List (Fin 3) → List (Fin n) → ℚ\n  | [], _ => 1\n  | i :: is, v :: w :: vs => g i [v, w] * leeLimNevoThreeTorusCupMonomial g is (w :: vs)\n  | _ :: _, _ => 0\n\nabbrev LeeLimNevoThreeTorusExteriorIndex (k : ℕ) := {s : Finset (Fin 3) // s.card = k}\n\ndef leeLimNevoThreeTorusMonomial {n k : ℕ} (g : Fin 3 → LeeLimNevoThreeTorusCochain n)\n    (s : LeeLimNevoThreeTorusExteriorIndex k) : LeeLimNevoThreeTorusCochain n :=\n  leeLimNevoThreeTorusCupMonomial g (([0, 1, 2] : List (Fin 3)).filter\n    (fun i => decide (i ∈ s.val)))\n\nnoncomputable def leeLimNevoThreeTorusLinearCombination {n : ℕ}\n    (g : Fin 3 → LeeLimNevoThreeTorusCochain n) (k : ℕ)\n    (a : LeeLimNevoThreeTorusExteriorIndex k → ℚ) : LeeLimNevoThreeTorusCochain n :=\n  fun vertices => Finset.univ.sum (fun s : LeeLimNevoThreeTorusExteriorIndex k =>\n    a s * leeLimNevoThreeTorusMonomial g s vertices)\n\n/-- The ordered cup monomials in three degree-one classes form a basis in every degree.\n    Graded commutativity over the rationals makes the resulting ring exterior.\n    The empty subset gives the unit and there are no basis indices above degree three. -/\ndef LeeLimNevoThreeTorusHasRing {n : ℕ} (K : Finset (Finset (Fin n))) : Prop :=\n  ∃ g : Fin 3 → LeeLimNevoThreeTorusCochain n,\n    (∀ i, LeeLimNevoThreeTorusIsCocycle K 1 (g i)) ∧\n    (∀ (k : ℕ) (s : LeeLimNevoThreeTorusExteriorIndex k),\n      LeeLimNevoThreeTorusIsCocycle K k (leeLimNevoThreeTorusMonomial g s)) ∧\n    (∀ (k : ℕ) (f : LeeLimNevoThreeTorusCochain n),\n      LeeLimNevoThreeTorusIsCocycle K k f →\n      ∃! a : LeeLimNevoThreeTorusExteriorIndex k → ℚ,\n        LeeLimNevoThreeTorusCohomologous K k f (leeLimNevoThreeTorusLinearCombination g k a))\n\n/-- Lee–Lim–Nevo, Conjecture 4.1 for the three-torus. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (K : Finset (Finset (Fin n))),\n    LeeLimNevoThreeTorusIsComplex K →\n    LeeLimNevoThreeTorusHasRing K →\n    15 ≤ n\n",
+    "state": "preparing",
+    "target_digest": "0b4b974cd1394b36f6f6977d4e9fd24f3145cba2c80e0d29ea54b5787c554ea1"
+  },
+  "target_id": "proposition"
+}

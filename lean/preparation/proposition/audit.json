@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero-vertex case is allowed by the domain. An infinite vertex set already has at least fifteen elements, which justifies the finite formulation.",
+      "clause": "complex",
+      "conclusion": "The vertex count used by the concluding inequality is the size of the full label set, so isolated vertices contribute to that count as in the source.",
+      "definitions": "The complex predicate requires the empty face, every labelled singleton, and all subfaces of each face. The number of actual vertices therefore equals the number of labels.",
+      "dependencies": "Only the elementary relabelling of a finite vertex set by an initial segment of the natural numbers is used to encode this clause.",
+      "hypotheses": "Downward closure is the simplicial axiom, and the singleton clause fixes the chosen labels as exactly the vertices of the input complex.",
+      "nonvacuity": "The fifteen-vertex triangulation of the three-torus supplies a genuine finite complex with the required faces and cohomology ring.",
+      "quantifiers": "The top-level binder ranges over every natural vertex count and every finite face set on that many labels. Relabelling any finite complex gives one of those face sets.",
+      "scope_and_credit": "The authors of Conjecture Four dot One quantify over simplicial complexes. A triangulation of the torus is one example in that domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In degree zero the relation is equality on vertices, which gives ordinary unreduced cohomology. Values assigned to lists outside the tested dimensions never enter the relation.",
+      "clause": "rational-cochains",
+      "conclusion": "Cocycles modulo the defined cohomology relation give the ordinary rational cohomology classes used by the manuscript before applying the cup product.",
+      "definitions": "An increasing list of length one more than the degree represents one oriented simplex. The coboundary is the alternating sum of the values on its codimension-one faces.",
+      "dependencies": "The simplicial-to-singular cohomology comparison for a geometric realization identifies these ordinary cohomology groups and respects the Alexander–Whitney product.",
+      "hypotheses": "The complex predicate ensures each face of a tested simplex exists. Rational-valued functions on lists restrict in each degree to exactly the ordinary simplicial cochains.",
+      "nonvacuity": "Each cochain on actual simplices extends to a function on lists, so the total function encoding admits every ordinary cocycle and coboundary representative.",
+      "quantifiers": "The cocycle condition ranges over every increasing simplex of the next dimension. In positive degree the coboundary comparison also ranges over every simplex in the current dimension.",
+      "scope_and_credit": "The rational coefficient field comes directly from the opening paragraph of Section Two, where Lee, Lim, and Nevo set a convention for the entire paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty index gives the unit in degree zero. The full three-element index gives the top-degree product, and any repeated generator gives a zero class.",
+      "clause": "cup-ring",
+      "conclusion": "The ordered distinct-generator products give the image of the exterior basis under the grade-preserving unital algebra map from the exterior algebra.",
+      "definitions": "The Alexander–Whitney formula evaluates each successive factor on its consecutive edge in the oriented simplex. The empty product is the constant unit.",
+      "dependencies": "The cup comparison identifies the ordered product with the usual cohomology product. The circle cohomology ring and the rational Künneth theorem identify the torus ring with the exterior algebra.",
+      "hypotheses": "The rational cohomology product is associative and graded commutative. Each degree-one class therefore has square zero, and interchanging two such classes introduces a sign.",
+      "nonvacuity": "A rational cohomology ring isomorphism from the exterior algebra supplies three generator classes that can each be represented by an ordinary simplicial cocycle.",
+      "quantifiers": "The condition chooses three degree-one classes simultaneously. Products are indexed by all subsets of the same three generators, ordered by their labels.",
+      "scope_and_credit": "This clause expands the three-torus ring appearing in the conjecture and applies to the geometric realization of every complex in its scope.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In degree zero the sole index gives the unit. Above degree three there are no indices, so existence requires every cocycle to be cohomologous to zero.",
+      "clause": "all-degrees",
+      "conclusion": "The degreewise basis property makes the exterior-algebra map bijective on every component and hence gives the full graded unital ring isomorphism.",
+      "definitions": "The degree index is the set of subsets of the three generator labels of that cardinality. The coefficient function forms the rational linear combination of the corresponding cup products.",
+      "dependencies": "The argument uses the ordinary rational cochain comparison and the multiplication of the same degree-one classes in every degree.",
+      "hypotheses": "Existence supplies spanning and uniqueness supplies linear independence after passage to classes. These apply in every degree to the products of the same generators.",
+      "nonvacuity": "The empty realization is ruled out by uniqueness of the degree-zero coefficient. The degree-three basis forces the product of the three generators to have nonzero class.",
+      "quantifiers": "For every natural degree and every cocycle the target requires a unique rational coefficient function with the given cohomology class. It separately checks each basis product is a cocycle.",
+      "scope_and_credit": "The full rational ring condition belongs to the authors’ conjecture. The later fourteen-vertex question about a nonzero triple product has its own research coordinate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality includes equality at fifteen and requires the conditional claim on all smaller finite counts. Infinite vertex sets already satisfy the required lower bound.",
+      "clause": "vertex-lower-bound",
+      "conclusion": "The conclusion is fifteen less than or equal to the vertex count, the inclusive inequality obtained by taking dimension three in the paper’s bound.",
+      "definitions": "The number of actual vertices is the cardinality of the type of labels because each singleton is required to be a face.",
+      "dependencies": "The exact exponent and the bound come from Conjecture Four dot One. Theorem A and its neighboring paragraphs supply the construction and its attribution.",
+      "hypotheses": "The implications take only the finite complex structure and the full rational ring hypothesis. The simplex dimension and homeomorphism type are unrestricted.",
+      "nonvacuity": "The Kühnel and Lassmann triangulation has fifteen vertices and the required rational ring, so the bound is attainable in the stated domain.",
+      "quantifiers": "The target universally concludes the lower bound for each finite labelled complex that satisfies both the simplicial axiom and the full torus ring condition.",
+      "scope_and_credit": "Lee, Lim, and Nevo proposed the ring-based bound. Kühnel and Lassmann supplied the fifteen-vertex triangulation, and Trureturing later recorded a computer-assisted argument for the ring-based bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "863e7d72b22dde955311287176edc1bf131fcdc14b39d8976fd70f72a01729b1",
+  "repository": "lean4human/L4H-20261211-163242-2A4F-LeeLimNevoConjecture41D3",
+  "reviewer_operation": "site-review-OWzfwNt5v3ofDkF315KbliVKp9_ta95291qRNRCl6DQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The manuscript includes the simplicial complex domain, the rational ordinary cohomology convention, the full graded unital torus ring, and the inclusive cardinality bound from the three-dimensional specialization. The target accounts for the finite reduction, the ordered cochain model and cup products, and the basis requirement in every degree. All finite candidates occur by relabelling and all infinite vertex sets already satisfy the bound.",
+  "source_digest": "e24ecef43516b9a52d7a42fdecc7de02cbccf0f9b2022a75a1c9061d9d3a9151",
+  "target_id": "proposition"
+}
